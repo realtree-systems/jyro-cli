@@ -71,12 +71,18 @@
         if (Test-Path $target) { Move-Item $target "$target.old-$([Guid]::NewGuid().ToString('N'))" }
         Copy-Item $new $target
         Remove-Item "$target.old*" -Force -ErrorAction SilentlyContinue
+
+        # Named for the tool, because the folder can be one the user shares between tools.
+        foreach ($text in 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt') {
+            if (Test-Path "$work\out\$text") { Copy-Item "$work\out\$text" "$installDir\$name-$text" -Force }
+        }
     }
     finally {
         Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
     }
 
     Write-Host "Installed $title $version to $target"
+    if (Test-Path "$installDir\$name-LICENSE.txt") { Write-Host "Its licence terms are in $installDir\$name-LICENSE.txt" }
 
     # Read and written through the registry, because [Environment]::SetEnvironmentVariable would
     # replace every %VARIABLE% in the user's PATH with its present value.

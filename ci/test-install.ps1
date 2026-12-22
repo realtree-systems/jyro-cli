@@ -33,6 +33,9 @@ try {
         # A build in a checkout adds +<commit> to the version.
         $said = ((& "$work\bin\jyro.exe" --version) -split '\+')[0]
         if ($said -ne "jyro $Version") { throw "Expected jyro $Version, and it said '$said'." }
+        foreach ($text in 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt') {
+            if (-not (Test-Path "$work\bin\jyro-$text")) { throw "jyro-$text was not installed." }
+        }
     }
 
     Invoke-Expression $script

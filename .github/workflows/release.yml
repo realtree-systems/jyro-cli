@@ -137,6 +137,7 @@ jobs:
         run: |
           dotnet publish "$PROJECT" -c Release -r ${{ matrix.rid }} --self-contained true \
             -p:Version=$VERSION -p:DebugType=none -o "$PUBLISH_DIR"
+          jyro-cli/ci/notices.sh "$PUBLISH_DIR" ${{ matrix.rid }}
           mkdir -p "$DIST_DIR"
 
       - name: Package MSI and zip
@@ -325,6 +326,7 @@ jobs:
             desc "Command line interpreter for the Jyro language"
             homepage "https://github.com/$GITHUB_REPOSITORY"
             version "$VERSION"
+            license "MIT"
 
             on_macos do
               if Hardware::CPU.arm?
@@ -338,6 +340,7 @@ jobs:
 
             def install
               bin.install "Jyro" => "jyro"
+              prefix.install "LICENSE.txt", "THIRD-PARTY-NOTICES.txt"
             end
 
             test do

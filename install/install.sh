@@ -103,6 +103,14 @@ main() {
 
     echo "Installed $title $version to $install_dir/$name"
 
+    local texts="${XDG_DATA_HOME:-$HOME/.local/share}/$name"
+    for text in LICENSE.txt THIRD-PARTY-NOTICES.txt; do
+        [ -f "$work/out/$text" ] || continue
+        mkdir -p "$texts"
+        cp "$work/out/$text" "$texts/$text"
+        [ "$text" != LICENSE.txt ] || echo "Its licence terms are in $texts/$text"
+    done
+
     case ":$PATH:" in
         *":$install_dir:"*) ;;
         *)

@@ -1,0 +1,105 @@
+Jyro CLI includes the third-party components below. Each is under its own licence.
+
+==============================================================================
+Argu
+https://github.com/fsprojects/Argu
+==============================================================================
+
+The MIT License (MIT)
+
+Copyright (c) 2016 Eirik Tsarpalis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+FParsec
+https://github.com/stephan-tolksdorf/fparsec
+==============================================================================
+
+The FParsec library in source and binary form is distributed under the Simplified BSD License. The Simplified BSD License (a.k.a. “2‐clause BSD License”) is a simple, permissive license that is OSI‐compliant.
+
+FParsec incorporates data derived from the Unicode Character Database v. 8.0.0, Copyright (c) 1991‒2015 Unicode, Inc., which is distributed under the following terms:
+http://www.unicode.org/terms_of_use.html#Exhibit1
+
+--
+
+FParsec Simplified BSD License
+
+Copyright (c) 2007‒2022, Stephan Tolksdorf. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+This software is provided by the copyright holders “as is” and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. In no event shall the copyright holders be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage.
+
+The Unicode licence is reproduced in the .NET notices at the end of this file.
+
+==============================================================================
+FSharp.Core
+https://github.com/dotnet/fsharp
+==============================================================================
+
+The MIT License (MIT)
+
+Copyright (c) Microsoft Corporation.
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+==============================================================================
+.NET runtime and libraries, with:
+  Microsoft.Extensions.Configuration
+  Microsoft.Extensions.Configuration.Abstractions
+  Microsoft.Extensions.Configuration.Binder
+  Microsoft.Extensions.Configuration.EnvironmentVariables
+  Microsoft.Extensions.Configuration.FileExtensions
+  Microsoft.Extensions.Configuration.Json
+  Microsoft.Extensions.DependencyInjection
+  Microsoft.Extensions.DependencyInjection.Abstractions
+  Microsoft.Extensions.FileProviders.Abstractions
+  Microsoft.Extensions.FileProviders.Physical
+  Microsoft.Extensions.FileSystemGlobbing
+  Microsoft.Extensions.Logging
+  Microsoft.Extensions.Logging.Abstractions
+  Microsoft.Extensions.Logging.Configuration
+  Microsoft.Extensions.Logging.Console
+  Microsoft.Extensions.Options
+  Microsoft.Extensions.Options.ConfigurationExtensions
+  Microsoft.Extensions.Primitives
+  System.Configuration.ConfigurationManager
+  System.Security.Cryptography.ProtectedData
+https://github.com/dotnet/runtime
+==============================================================================
+
