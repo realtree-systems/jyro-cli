@@ -23,12 +23,14 @@ server=$!
 trap 'kill $server; rm -rf "$work"' EXIT
 curl -fsS --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:8765/version.txt
 
-export JYRO_MIRROR=http://127.0.0.1:8765 JYRO_INSTALL_DIR="$work/bin"
+export JYRO_MIRROR=http://127.0.0.1:8765 JYRO_INSTALL_DIR="$work/bin" XDG_DATA_HOME="$work/share"
 installed() {
     local said
     said=$("$work/bin/jyro" --version)
     # A build in a checkout adds +<commit> to the version.
     [ "${said%%+*}" = "jyro $version" ] || { echo "Expected jyro $version, and it said '$said'." >&2; exit 1; }
+    grep -q "MIT License" "$work/share/jyro/LICENSE.txt"
+    grep -q "FParsec" "$work/share/jyro/THIRD-PARTY-NOTICES.txt"
 }
 
 bash < "$repo/install/install.sh"
