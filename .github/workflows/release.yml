@@ -194,9 +194,42 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
+  # Installs from the files about to be published, laid out as GitHub serves them.
+  install:
+    name: Install (${{ matrix.os }})
+    needs: [version, build]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+
+      - name: Linux
+        if: runner.os == 'Linux'
+        run: ci/test-install.sh "$VERSION" dist
+
+      - name: Windows PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ci/test-install.ps1 -Version $env:VERSION -Dist dist
+
+      - name: PowerShell 7
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ci/test-install.ps1 -Version $env:VERSION -Dist dist
+
   release:
     name: Publish release
-    needs: [version, build]
+    needs: [version, build, install]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -226,6 +259,25 @@ jobs:
             --title "Jyro CLI $VERSION" \
             --generate-notes \
             $kind
+
+      # After the release, so the installers never read a version that is not there yet. A push made
+      # with the workflow's own token starts no workflow.
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: jyro-cli
+      - name: Point the installers at it
+        working-directory: jyro-cli
+        run: |
+          # A prerelease becomes the default install only while there is no stable release.
+          current=$(cat install/version.txt 2>/dev/null || true)
+          if [ "$PRERELEASE" = false ] || [ -z "$current" ] || [[ "$current" == *-* ]]; then
+            echo "$VERSION" > install/version.txt
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add install/version.txt
+          git diff --cached --quiet || { git commit -m "Install $VERSION by default"; git push; }
 
       - uses: actions/upload-artifact@v7
         with:

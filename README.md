@@ -8,6 +8,28 @@ The tool is distributed for Windows, Linux, and macOS.
 
 The tool is self-contained: no .NET runtime needs to be installed. Every release publishes the packages below, and each `latest` link always serves the newest release.
 
+On Windows, in PowerShell:
+
+```powershell
+irm https://www.jyro.dev/install.ps1 | iex
+```
+
+On macOS:
+
+```bash
+brew install realtree-systems/tap/jyro
+```
+
+On Linux:
+
+```bash
+curl -fsSL https://www.jyro.dev/install.sh | bash
+```
+
+The scripts check the download against its published checksum and install the command `jyro` for the current user, in `%LOCALAPPDATA%\Programs\jyro` on Windows and `~/.local/bin` on Linux. Running one again updates the tool. `JYRO_VERSION` chooses a version, and `JYRO_INSTALL_DIR` another directory.
+
+### Packages
+
 | Platform | Package | Download |
 |----------|---------|----------|
 | Windows x64 | MSI installer | [jyro-win-x64.msi](https://github.com/realtree-systems/jyro-cli/releases/latest/download/jyro-win-x64.msi) |
